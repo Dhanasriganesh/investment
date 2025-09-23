@@ -2,18 +2,15 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { collection, onSnapshot } from 'firebase/firestore';
 import { db } from '../../firebase/config';
-
 const SearchIcon = () => (
   <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
   </svg>
 );
-
 const Members = () => {
   const [members, setMembers] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const navigate = useNavigate();
-
   useEffect(() => {
     const unsub = onSnapshot(collection(db, 'members'), (snapshot) => {
       const data = snapshot.docs
@@ -23,7 +20,6 @@ const Members = () => {
     });
     return () => unsub();
   }, []);
-
   const sortedMembers = useMemo(() => {
     const filtered = members.filter(member =>
       member.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -35,7 +31,6 @@ const Members = () => {
       return bTime - aTime;
     });
   }, [members, searchTerm]);
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-amber-50 to-white">
       <header className="sticky top-0 z-20 bg-white border-b border-amber-200 shadow-sm">
@@ -54,7 +49,6 @@ const Members = () => {
           </div>
         </div>
       </header>
-
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex flex-col gap-4 mb-4">
           <div className="relative max-w-lg">
@@ -70,9 +64,8 @@ const Members = () => {
             />
           </div>
         </div>
-
         <div className="bg-white shadow-sm rounded-lg border border-amber-200 overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto">  
             <div className="max-h-80 overflow-y-auto">
               <table className="min-w-full divide-y divide-amber-100 text-sm">
                 <thead className="bg-amber-50 sticky top-0 z-10">
